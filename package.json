@@ -3,22 +3,42 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "seed:users": "node scripts/seed-firebase-users.mjs",
+    "seed:categories": "node scripts/seed-firebase-categories.mjs",
+    "seed:clients": "node scripts/seed-firebase-clients.mjs",
+    "seed:suppliers": "node scripts/seed-firebase-suppliers.mjs",
+    "seed:products": "node scripts/seed-firebase-products.mjs",
+    "seed:purchases": "node scripts/seed-firebase-purchases.mjs",
+    "seed:sales": "node scripts/seed-firebase-sales.mjs",
+    "delete:caja": "node scripts/delete-firebase-caja.mjs"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.4.0",
+    "firebase": "^12.16.0",
+    "lucide-react": "^1.25.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "react-hook-form": "^7.82.0",
+    "react-router-dom": "^7.18.1",
+    "zod": "^4.4.3",
+    "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
     "@types/node": "^24.13.2",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "oxlint": "^1.71.0",
+    "tailwindcss": "^4.3.3",
     "typescript": "~6.0.2",
     "vite": "^8.1.1"
   }

@@ -1,32 +1,83 @@
-# React + TypeScript + Vite
+# ESTOY FIERRO · Panel Admin
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sistema administrativo para ferretería: inventario, ventas, compras, reportes y usuarios.
 
-Currently, two official plugins are available:
+**Stack:** React 19 · TypeScript · Vite · Tailwind · Firebase (Auth + Firestore)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Desarrollo local
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+cp .env.example .env
+# Completar variables VITE_FIREBASE_* en .env
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build de producción
+
+```bash
+npm run build
+npm run preview
+```
+
+## Despliegue en Vercel
+
+### 1. Subir el repositorio
+
+Conecta el repo en [vercel.com](https://vercel.com) → **Add New Project** → importa `ferreteria`.
+
+Vercel detecta Vite automáticamente (`vercel.json` incluido).
+
+| Setting | Valor |
+|---------|--------|
+| Framework | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
+
+### 2. Variables de entorno en Vercel
+
+En **Project → Settings → Environment Variables**, agrega (Production, Preview y Development):
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+Usa los mismos valores de tu `.env` local.
+
+### 3. Firebase — dominios autorizados
+
+Firebase Console → **Authentication** → **Settings** → **Authorized domains**:
+
+1. Agrega `tu-proyecto.vercel.app`
+2. Si usas dominio propio, agrégalo también
+
+Sin esto el login fallará en producción.
+
+### 4. Firestore rules
+
+Publica las reglas desde `firestore.rules` (incluye `configuracion`):
+
+```bash
+firebase deploy --only firestore:rules
+```
+
+O pega las reglas manualmente en Firebase Console.
+
+### 5. Deploy
+
+```bash
+npx vercel
+# o push a main si el repo está conectado a Vercel (deploy automático)
+```
+
+## Seeds (opcional, local)
+
+```bash
+npm run seed:users
+npm run seed:categories
+npm run seed:products
+```
